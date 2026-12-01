@@ -1,0 +1,500 @@
+/* =========================================================
+   1. VARIÁVEIS INSTITUCIONAIS (PADRÃO ISULPAR) E RESET
+========================================================= */
+:root {
+  --azul-marinho: #0b2138;
+  --azul-escuro: #153b5d;
+  --azul-primario: #2b6cb0;
+  --azul-hover: #1e4e8c;
+  --dourado: #f4bf18;
+  --fundo-pagina: #f4f6f9;
+  --fundo-cartao: #ffffff;
+  --fundo-suave: #f8fafc;
+  --borda: #d8e0e8;
+  --texto: #1e293b;
+  --texto-suave: #475569;
+  --sombra: 0 8px 24px rgba(11, 33, 56, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--fundo-pagina);
+  color: var(--texto);
+  line-height: 1.65;
+  padding: 20px;
+}
+
+a {
+  color: var(--azul-primario);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--azul-hover);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--dourado);
+  outline-offset: 3px;
+}
+
+code {
+  background-color: #edf2f7;
+  color: var(--azul-marinho);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* =========================================================
+   2. CONTAINER PRINCIPAL E BARRA SUPERIOR
+========================================================= */
+.conteudo {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: var(--fundo-cartao);
+  padding: 28px 32px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+
+.barra-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.link-voltar {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid var(--azul-primario);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--azul-primario);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.link-voltar:hover {
+  background-color: var(--azul-primario);
+  color: #ffffff;
+}
+
+.tag-curso {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #edf4fc;
+  border: 1px solid #c9dff5;
+  color: var(--azul-escuro);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   3. CABEÇALHO DA DISCIPLINA E CHIPS DE RESUMO
+========================================================= */
+.cabecalho-disciplina {
+  text-align: center;
+  background: linear-gradient(125deg, var(--azul-marinho) 0%, var(--azul-escuro) 100%);
+  color: #ffffff;
+  padding: 30px 24px;
+  border-radius: 12px;
+  border-bottom: 4px solid var(--dourado);
+  margin-bottom: 24px;
+}
+
+.cabecalho-selo {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--dourado);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cabecalho-disciplina h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.cabecalho-disciplina p {
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.cabecalho-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   4. SISTEMA DE ABAS (100% HTML + CSS PURO)
+========================================================= */
+.abas-container {
+  position: relative;
+}
+
+/* Oculta os inputs visualmente mantendo suporte a teclado e leitores de tela */
+.aba-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.menu-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: #edf2f7;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 26px;
+}
+
+.botao-aba {
+  flex: 1 1 120px;
+  text-align: center;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: var(--azul-escuro);
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-aba:hover {
+  background-color: #e2ecf7;
+  border-color: var(--azul-primario);
+  color: var(--azul-primario);
+}
+
+/* Destaque da aba ativa */
+#aba-ementa:checked ~ .menu-abas label[for="aba-ementa"],
+#aba-artigos:checked ~ .menu-abas label[for="aba-artigos"],
+#aba-cases:checked ~ .menu-abas label[for="aba-cases"],
+#aba-videos:checked ~ .menu-abas label[for="aba-videos"],
+#aba-seminarios:checked ~ .menu-abas label[for="aba-seminarios"],
+#aba-storytelling:checked ~ .menu-abas label[for="aba-storytelling"] {
+  background-color: var(--azul-marinho);
+  border-color: var(--azul-marinho);
+  color: #ffffff;
+  box-shadow: inset 0 -3px 0 var(--dourado);
+}
+
+/* Foco visível na navegação por teclado */
+#aba-ementa:focus-visible ~ .menu-abas label[for="aba-ementa"],
+#aba-artigos:focus-visible ~ .menu-abas label[for="aba-artigos"],
+#aba-cases:focus-visible ~ .menu-abas label[for="aba-cases"],
+#aba-videos:focus-visible ~ .menu-abas label[for="aba-videos"],
+#aba-seminarios:focus-visible ~ .menu-abas label[for="aba-seminarios"],
+#aba-storytelling:focus-visible ~ .menu-abas label[for="aba-storytelling"] {
+  outline: 3px solid var(--dourado);
+  outline-offset: 2px;
+}
+
+/* Exibição condicional das seções */
+.secao-aba {
+  display: none;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--borda);
+}
+
+#aba-ementa:checked ~ #ementa,
+#aba-artigos:checked ~ #artigos,
+#aba-cases:checked ~ #cases,
+#aba-videos:checked ~ #videos,
+#aba-seminarios:checked ~ #seminarios,
+#aba-storytelling:checked ~ #storytelling {
+  display: block;
+  animation: aparecer 0.2s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   5. TIPOGRAFIA, CAIXAS, LISTAS E GRADE DE CARDS
+========================================================= */
+.secao-aba h2 {
+  color: var(--azul-marinho);
+  font-size: 1.5rem;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #edf2f7;
+  margin-bottom: 18px;
+}
+
+.secao-aba h3 {
+  color: var(--azul-escuro);
+  font-size: 1.18rem;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.secao-aba h4 {
+  color: var(--azul-primario);
+  font-size: 1.02rem;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.secao-aba p {
+  margin-bottom: 12px;
+  color: var(--texto-suave);
+}
+
+.secao-aba strong {
+  color: var(--texto);
+}
+
+.lista-padrao {
+  margin: 10px 0 16px 22px;
+  color: var(--texto-suave);
+}
+
+.lista-padrao li {
+  margin-bottom: 8px;
+}
+
+.caixa-destaque,
+.caixa-bloco {
+  background-color: var(--fundo-suave);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin: 18px 0;
+}
+
+.caixa-destaque {
+  border-left: 4px solid var(--azul-primario);
+}
+
+.caixa-ementa {
+  border-left-color: var(--dourado);
+}
+
+.caixa-destaque h3:first-child,
+.caixa-bloco h3:first-child {
+  margin-top: 0;
+}
+
+/* Grade de cards leve em 2 colunas (e variação de 3 colunas) */
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+
+.grade-cards-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-item {
+  background-color: #ffffff;
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--azul-primario);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(11, 33, 56, 0.04);
+}
+
+.card-etiqueta {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--azul-primario);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card-item h4 {
+  color: var(--azul-marinho);
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+.card-item p {
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   6. BOTÕES DE LINKS EXTERNOS E TABELA RESUMO
+========================================================= */
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--azul-primario);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--azul-primario);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-link:hover {
+  background-color: var(--azul-primario);
+  color: #ffffff;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+  margin: 14px 0 20px;
+}
+
+.tabela-resumo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.tabela-resumo th,
+.tabela-resumo td {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+}
+
+.tabela-resumo thead th {
+  background-color: var(--azul-marinho);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tabela-resumo tbody tr:nth-child(even) {
+  background-color: var(--fundo-suave);
+}
+
+/* =========================================================
+   7. BOTÃO TOPO E RODAPÉ
+========================================================= */
+.btn-topo {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 9px 16px;
+  background-color: #edf2f7;
+  color: var(--azul-primario);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-topo:hover {
+  background-color: #dce6f2;
+}
+
+.rodape {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-top: 22px;
+}
+
+/* =========================================================
+   8. RESPONSIVIDADE E ACESSIBILIDADE
+========================================================= */
+@media (max-width: 720px) {
+  .grade-cards-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 12px;
+  }
+
+  .conteudo {
+    padding: 18px 16px;
+  }
+
+  .cabecalho-disciplina {
+    padding: 24px 16px;
+  }
+
+  .menu-abas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .botao-aba {
+    padding: 10px 8px;
+  }
+
+  .grade-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .menu-abas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .secao-aba {
+    animation: none !important;
+  }
+}

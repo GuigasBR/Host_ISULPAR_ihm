@@ -77,6 +77,13 @@ export class ProjetoModel {
         equipe: "Daniel Correa e Alan Alipio",
         status: "publicado",
         url: "disciplinas/banco_de_dados/index.html"
+      },
+      {
+        id: 12,
+        nome: "Análise e Projeto de Sistemas",
+        equipe: "Juan José Caetano Vaz",
+        status: "publicado",
+        url: "disciplinas/analise_e_projetos_de_sistemas/index.html"
       }
     ];
   }
