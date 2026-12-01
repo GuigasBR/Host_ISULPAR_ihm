@@ -5,6 +5,10 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f4f6f9;
@@ -315,16 +319,464 @@ header, .cabecalho-principal, .cabecalho-disciplina {
 }
 
 .rodape {
+  background-color: #1a365d;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 32px 24px 20px;
+  margin-top: 30px;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.rodape-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.rodape-grade {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr 1.1fr;
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.rodape-bloco h2 {
+  color: #ffffff;
+  font-size: 1.08rem;
+  margin-bottom: 14px;
+}
+
+.rodape-lista-contato {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.rodape-lista-contato a {
+  color: #90cdf4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.rodape-lista-contato a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.rodape-instagram {
   text-align: center;
-  color: #64748b;
+}
+
+.qrcode-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.qrcode-moldura {
+  display: inline-flex;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.qrcode-link:hover .qrcode-moldura {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+}
+
+.qrcode-moldura img {
+  display: block;
+  width: 144px;
+  height: 144px;
+}
+
+.qrcode-handle {
+  font-weight: 700;
+  color: #90cdf4;
+  font-size: 0.95rem;
+}
+
+.qrcode-link:hover .qrcode-handle {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.qrcode-legenda {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: #cbd5e0;
+}
+
+.avaliacao-subtitulo {
   font-size: 0.9rem;
-  margin-top: 20px;
+  color: #cbd5e0;
+  margin-bottom: 14px;
+}
+
+.avaliacao-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-avaliacao {
+  flex: 1 1 130px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btn-avaliacao:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #90cdf4;
+}
+
+.btn-avaliacao:focus-visible {
+  outline: 3px solid #90cdf4;
+  outline-offset: 2px;
+}
+
+.btn-avaliacao.selecionado {
+  background: #2b6cb0;
+  border-color: #90cdf4;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(144, 205, 244, 0.35);
+}
+
+.avaliacao-resposta {
+  font-size: 0.86rem;
+  color: #c6f6d5;
+  background: rgba(47, 133, 90, 0.28);
+  border: 1px solid rgba(154, 230, 180, 0.45);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.avaliacao-resposta[hidden] {
+  display: none;
+}
+
+.link-feedback-rodape {
+  display: inline-block;
+  color: #90cdf4;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+.link-feedback-rodape:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.rodape-base {
+  text-align: center;
+  padding-top: 16px;
+  color: #cbd5e0;
+  font-size: 0.86rem;
+}
+
+/* Seção Institucional: Conheça a ISULPAR */
+.painel-isulpar {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #1a365d;
+  margin-bottom: 30px;
+}
+
+.isulpar-descricao {
+  color: #4a5568;
+  font-size: 0.96rem;
+  margin-bottom: 20px;
+}
+
+.isulpar-destaques {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.destaque-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2b6cb0;
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.destaque-card h3 {
+  color: #1a365d;
+  font-size: 0.98rem;
+  margin-bottom: 8px;
+}
+
+.destaque-card p {
+  color: #4a5568;
+  font-size: 0.89rem;
+  line-height: 1.55;
+}
+
+.isulpar-cursos-titulo {
+  color: #1a365d;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.lista-cursos-badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge-curso {
+  background-color: #f8fafc;
+  color: #1a365d;
+  border: 1px solid #cbd5e0;
+  text-transform: none;
+  font-weight: 600;
+}
+
+/* Seção de Formulário de Contato e Comentários (padronizada ao design do Portal) */
+.painel-formulario {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #1a365d;
+  margin-bottom: 30px;
+}
+
+.formulario-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.formulario-cabecalho {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.formulario-cabecalho h2 {
+  color: #1a365d;
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.formulario-cabecalho p {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.nota-privacidade {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  color: #4a5568;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.formulario-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formulario-linha {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-grupo label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #1a365d;
+}
+
+.obrigatorio {
+  color: #c53030;
+  margin-left: 2px;
+}
+
+.campo-entrada {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #333;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.campo-entrada::placeholder {
+  color: #94a3b8;
+}
+
+.campo-entrada:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #2b6cb0;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.2);
+}
+
+.campo-entrada.campo-invalido {
+  border-color: #c53030;
+  background-color: #fff5f5;
+}
+
+.campo-entrada.campo-invalido:focus {
+  border-color: #c53030;
+  box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.18);
+}
+
+.campo-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.mensagem-erro {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #c53030;
+}
+
+.mensagem-erro.visivel {
+  display: block;
+}
+
+.formulario-acoes {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.btn-enviar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
+  min-width: 220px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.98rem;
+}
+
+.btn-enviar:focus-visible {
+  outline: 3px solid rgba(43, 108, 176, 0.45);
+  outline-offset: 2px;
+}
+
+.btn-enviar:disabled,
+.btn-enviar.carregando {
+  background-color: #90a4be;
+  color: #f8fafc;
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.btn-enviar:disabled:hover,
+.btn-enviar.carregando:hover {
+  background-color: #90a4be;
+}
+
+.btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: girar-spinner 0.75s linear infinite;
+}
+
+.btn-enviar.carregando .btn-spinner {
+  display: inline-block;
+}
+
+@keyframes girar-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.feedback-formulario {
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-left-width: 4px;
+  text-align: left;
+}
+
+.feedback-formulario[hidden] {
+  display: none;
+}
+
+.feedback-sucesso {
+  background-color: #f0fff4;
+  color: #22543d;
+  border-color: #9ae6b4;
+  border-left-color: #2f855a;
+}
+
+.feedback-erro {
+  background-color: #fff5f5;
+  color: #742a2a;
+  border-color: #feb2b2;
+  border-left-color: #c53030;
 }
 
 /* Responsividade para Tablets e Telemóveis */
 @media (max-width: 900px) {
   #grade {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .isulpar-destaques {
+    grid-template-columns: 1fr;
+  }
+  .rodape-grade {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -334,5 +786,28 @@ header, .cabecalho-principal, .cabecalho-disciplina {
   }
   .bloco-codigo-wrapper {
     flex-direction: column;
+  }
+  .painel-isulpar,
+  .painel-formulario {
+    padding: 20px;
+  }
+  .formulario-linha {
+    grid-template-columns: 1fr;
+  }
+  .btn-enviar {
+    width: 100%;
+    min-width: 0;
+  }
+  .rodape {
+    padding: 24px 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-spinner {
+    animation-duration: 0.01ms;
   }
 }

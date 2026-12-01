@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Base de conhecimento acadêmica da disciplina de Análise e Projeto de Sistemas do curso de Sistemas de Informação da ISULPAR.">
+  <title>Análise e Projeto de Sistemas | Base de Conhecimento ISULPAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="conteudo" id="topo">
+
+    <!-- Topo equilibrado: botão de retorno à esquerda e identificação do curso à direita.
+         Se ficar em disciplinas/analise_projeto_sistemas/, mantenha ../../index.html.
+         Se ficar diretamente em disciplinas/, altere para ../index.html. -->
+    <div class="barra-topo">
+      <a href="../../index.html" class="link-voltar">← Voltar ao Portal</a>
+      <span class="tag-curso">Sistemas de Informação · ISULPAR</span>
+    </div>
+
+    <header class="cabecalho-disciplina">
+      <span class="cabecalho-selo">Base de Conhecimento Acadêmica</span>
+      <h1>Análise e Projeto de Sistemas</h1>
+      <p>Do levantamento de requisitos à modelagem UML e à arquitetura de software</p>
+      <div class="cabecalho-chips" aria-label="Resumo da disciplina">
+        <span class="chip">Carga Horária: 80h</span>
+        <span class="chip">6 Seções de Estudo</span>
+        <span class="chip">Requisitos &amp; UML</span>
+        <span class="chip">Projeto &amp; Arquitetura</span>
+      </div>
+    </header>
+
+    <!-- Sistema de abas 100% em HTML + CSS (sem necessidade de arquivo JavaScript) -->
+    <div class="abas-container">
+      <input type="radio" name="aba" id="aba-ementa" class="aba-radio" checked>
+      <input type="radio" name="aba" id="aba-artigos" class="aba-radio">
+      <input type="radio" name="aba" id="aba-cases" class="aba-radio">
+      <input type="radio" name="aba" id="aba-videos" class="aba-radio">
+      <input type="radio" name="aba" id="aba-seminarios" class="aba-radio">
+      <input type="radio" name="aba" id="aba-storytelling" class="aba-radio">
+
+      <nav class="menu-abas" aria-label="Seções da disciplina">
+        <label for="aba-ementa" class="botao-aba">Ementa</label>
+        <label for="aba-artigos" class="botao-aba">Artigos</label>
+        <label for="aba-cases" class="botao-aba">Cases</label>
+        <label for="aba-videos" class="botao-aba">Vídeos</label>
+        <label for="aba-seminarios" class="botao-aba">Seminários</label>
+        <label for="aba-storytelling" class="botao-aba">Storytelling</label>
+      </nav>
+
+      <!-- =====================================================
+           1. EMENTA
+      ====================================================== -->
+      <section id="ementa" class="secao-aba" aria-labelledby="titulo-ementa">
+        <h2 id="titulo-ementa">1. Ementa da Disciplina</h2>
+
+        <p>
+          Análise e Projeto de Sistemas (APS) é a área da Computação responsável por compreender
+          um problema de negócio, especificar o que o software precisa fazer e planejar como ele
+          será estruturado antes da escrita do código. Seu papel é transformar necessidades reais
+          de usuários e organizações em especificações claras e modelos técnicos consistentes.
+        </p>
+
+        <p>
+          Na prática, a disciplina conecta clientes, analistas, arquitetos e desenvolvedores.
+          Sem análise adequada, equipes constroem soluções que não resolvem o problema certo;
+          sem projeto bem estruturado, o sistema se torna difícil de manter, testar e evoluir.
+        </p>
+
+        <div class="caixa-destaque caixa-ementa">
+          <h3>Ementa Oficial</h3>
+          <p><strong>Carga Horária:</strong> 80h</p>
+          <p>
+            Fundamentos da análise e do projeto de sistemas orientados a objetos. Ciclo de vida
+            do desenvolvimento de software e papel do analista de sistemas. Engenharia de
+            requisitos: elicitação, análise, especificação, validação e gerenciamento de requisitos
+            funcionais, não funcionais e regras de negócio. Modelagem visual com UML: diagramas de
+            casos de uso, classes, sequência, atividades e estados. Princípios de projeto de
+            software, modularidade, coesão, acoplamento, arquitetura em camadas, padrão MVC e
+            introdução a padrões de projeto. Documentação técnica e prototipagem como apoio à
+            validação da solução.
+          </p>
+        </div>
+
+        <h3>Objetivo Geral</h3>
+        <p>
+          Capacitar o estudante a analisar problemas organizacionais, levantar e documentar
+          requisitos e projetar a arquitetura e os modelos de sistemas de informação de forma
+          estruturada, comunicável e alinhada às necessidades dos usuários.
+        </p>
+
+        <h3>Objetivos Específicos</h3>
+        <ul class="lista-padrao">
+          <li>Compreender a diferença entre a fase de análise (o que o sistema deve fazer) e a fase de projeto (como o sistema será construído).</li>
+          <li>Aplicar técnicas de levantamento de requisitos, como entrevistas, observação, questionários, workshops e análise documental.</li>
+          <li>Classificar e especificar requisitos funcionais, requisitos não funcionais e regras de negócio sem ambiguidade.</li>
+          <li>Modelar o comportamento e a estrutura de um sistema utilizando os principais diagramas da UML.</li>
+          <li>Aplicar conceitos de alta coesão, baixo acoplamento, encapsulamento e separação de responsabilidades no projeto de software.</li>
+          <li>Reconhecer padrões arquiteturais e de projeto comuns em sistemas web e corporativos, como camadas e MVC.</li>
+          <li>Validar propostas de solução por meio de protótipos e revisão técnica em equipe antes da implementação.</li>
+        </ul>
+
+        <h3>Principais Tópicos Estudados</h3>
+        <div class="grade-cards">
+          <article class="card-item">
+            <h4>Fundamentos de APS</h4>
+            <p>Visão sistêmica, ciclo de vida de software, papel do analista e alinhamento com o negócio.</p>
+          </article>
+          <article class="card-item">
+            <h4>Engenharia de Requisitos</h4>
+            <p>Identificação de stakeholders, elicitação, requisitos funcionais (RF), não funcionais (RNF) e regras de negócio (RN).</p>
+          </article>
+          <article class="card-item">
+            <h4>Modelagem Comportamental (UML)</h4>
+            <p>Diagramas de casos de uso, atividades, sequência e máquina de estados para mapear fluxos.</p>
+          </article>
+          <article class="card-item">
+            <h4>Modelagem Estrutural (UML)</h4>
+            <p>Diagramas de classes, objetos, pacotes e componentes para organizar a estrutura do sistema.</p>
+          </article>
+          <article class="card-item">
+            <h4>Projeto e Arquitetura</h4>
+            <p>Camadas, padrão MVC, APIs, persistência, alta coesão, baixo acoplamento e princípios SOLID.</p>
+          </article>
+          <article class="card-item">
+            <h4>Validação e Qualidade</h4>
+            <p>Prototipagem, revisão de modelos, rastreabilidade, manutenibilidade, segurança e escalabilidade.</p>
+          </article>
+        </div>
+
+        <h3>Resumo Rápido: Principais Artefatos da Disciplina</h3>
+        <div class="tabela-wrapper">
+          <table class="tabela-resumo">
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>Artefato / Diagrama</th>
+                <th>Para que serve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Análise</td>
+                <td>Documento de Requisitos / Histórias de Usuário</td>
+                <td>Registrar o que o sistema deve fazer e suas restrições de qualidade.</td>
+              </tr>
+              <tr>
+                <td>Análise</td>
+                <td>Diagrama de Casos de Uso (UML)</td>
+                <td>Mostrar quem interage com o sistema (atores) e quais funcionalidades utiliza.</td>
+              </tr>
+              <tr>
+                <td>Análise / Projeto</td>
+                <td>Diagrama de Atividades</td>
+                <td>Representar fluxos de processos de negócio, decisões e caminhos alternativos.</td>
+              </tr>
+              <tr>
+                <td>Projeto</td>
+                <td>Diagrama de Classes (UML)</td>
+                <td>Definir entidades, atributos, métodos e relacionamentos entre módulos.</td>
+              </tr>
+              <tr>
+                <td>Projeto</td>
+                <td>Diagrama de Sequência (UML)</td>
+                <td>Detalhar a ordem das mensagens trocadas entre objetos ao longo do tempo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>O que o estudante pode desenvolver?</h3>
+        <p>
+          Ao estudar Análise e Projeto de Sistemas, o estudante desenvolve visão analítica,
+          comunicação técnica com clientes e equipes, capacidade de abstração e domínio de
+          modelagem de software. Essas competências permitem reduzir retrabalho, evitar falhas
+          de escopo e construir sistemas mais organizados e fáceis de manter.
+        </p>
+
+        <h3>Possíveis Caminhos Profissionais</h3>
+        <p>
+          Os conhecimentos da disciplina são aplicáveis em diversas atuações da área de
+          Tecnologia da Informação, variando conforme a experiência e a especialização:
+        </p>
+        <div class="grade-cards">
+          <article class="card-item">
+            <h4>Análise de Sistemas</h4>
+            <p>Levantamento de demandas, modelagem de processos e especificação técnica de soluções.</p>
+          </article>
+          <article class="card-item">
+            <h4>Análise de Requisitos e Negócios</h4>
+            <p>Ponte entre áreas de negócio e equipes de engenharia para priorizar entregas de valor.</p>
+          </article>
+          <article class="card-item">
+            <h4>Arquitetura de Software</h4>
+            <p>Definição de estrutura, integrações, escalabilidade, segurança e padrões técnicos.</p>
+          </article>
+          <article class="card-item">
+            <h4>Desenvolvimento Full Stack / Back-end</h4>
+            <p>Tradução de modelos e especificações em código limpo, modular e de fácil manutenção.</p>
+          </article>
+          <article class="card-item">
+            <h4>Gestão de Produtos (PO / PM)</h4>
+            <p>Organização de backlog, escopo, métricas e evolução contínua de produtos digitais.</p>
+          </article>
+          <article class="card-item">
+            <h4>Qualidade e Validação (QA)</h4>
+            <p>Verificação de critérios de aceitação, cenários de teste e aderência aos requisitos.</p>
+          </article>
+        </div>
+
+        <h3>Bibliografia Básica</h3>
+        <ul class="lista-padrao">
+          <li>SOMMERVILLE, Ian. <em>Engenharia de Software</em>. 10. ed. São Paulo: Pearson, 2019.</li>
+          <li>PRESSMAN, Roger S.; MAXIM, Bruce R. <em>Engenharia de Software: Uma Abordagem Profissional</em>. 9. ed. Porto Alegre: AMGH, 2021.</li>
+          <li>LARMAN, Craig. <em>Utilizando UML e Padrões: Uma Introdução à Análise e ao Projeto Orientados a Objetos</em>. 3. ed. Porto Alegre: Bookman, 2007.</li>
+          <li>BOOCH, Grady; RUMBAUGH, James; JACOBSON, Ivar. <em>UML: Guia do Usuário</em>. 2. ed. Rio de Janeiro: Elsevier, 2006.</li>
+        </ul>
+
+        <a href="#topo" class="btn-topo">⬆ Voltar ao Topo</a>
+      </section>
+
+      <!-- =====================================================
+           2. ARTIGOS
+      ====================================================== -->
+      <section id="artigos" class="secao-aba" aria-labelledby="titulo-artigos">
+        <h2 id="titulo-artigos">2. Artigos Científicos e Marcos Históricos</h2>
+
+        <p>
+          A leitura de artigos clássicos mostra por que analisar requisitos e projetar módulos com
+          cuidado continua sendo o maior desafio do desenvolvimento de software, mesmo com a
+          evolução das linguagens e ferramentas. Os dois textos abaixo são referências históricas
+          da área.
+        </p>
+
+        <article class="caixa-destaque">
+          <h3>Artigo 1: No Silver Bullet — Essence and Accidents of Software Engineering</h3>
+          <p><strong>Autor:</strong> Frederick P. Brooks, Jr.</p>
+          <p><strong>Publicação:</strong> IEEE Computer, vol. 20, nº 4, p. 10–19, abril de 1987</p>
+          <p><strong>Conceito central:</strong> distinção entre complexidade essencial e complexidade acidental no software</p>
+
+          <h4>Resumo</h4>
+          <p>
+            Frederick Brooks argumenta que não existe uma única tecnologia capaz de multiplicar por
+            dez a produtividade ou a confiabilidade do desenvolvimento de software. Para explicar
+            isso, divide as dificuldades do software em duas categorias: dificuldades
+            <em>acidentais</em> (ligadas a linguagens, ferramentas e ambiente) e dificuldades
+            <em>essenciais</em> (ligadas à própria natureza do problema a ser resolvido).
+          </p>
+          <p>
+            Segundo o autor, a parte mais difícil de construir um sistema não é escrever código,
+            mas decidir exatamente o que construir: levantar requisitos completos, lidar com
+            mudanças constantes de negócio e manter a integridade conceitual do projeto.
+          </p>
+
+          <h4>Por que esse artigo é importante?</h4>
+          <p>
+            O texto fundamenta diretamente o papel de Análise e Projeto de Sistemas. Ele mostra que
+            ferramentas modernas reduzem esforço técnico, mas não substituem o trabalho de entender
+            o problema, validar protótipos com clientes e projetar uma estrutura coerente.
+          </p>
+
+          <h4>Pergunta para reflexão</h4>
+          <p>
+            Por que definir corretamente os requisitos de um sistema costuma gerar mais impacto no
+            sucesso do projeto do que trocar a linguagem de programação utilizada?
+          </p>
+
+          <a href="https://www.cs.unc.edu/~brooks/NoSilverBullet.pdf" target="_blank" rel="noopener noreferrer"
+            class="btn-link">
+            Acessar artigo na UNC (PDF) ↗
+          </a>
+        </article>
+
+        <article class="caixa-destaque">
+          <h3>Artigo 2: On the Criteria To Be Used in Decomposing Systems into Modules</h3>
+          <p><strong>Autor:</strong> David L. Parnas</p>
+          <p><strong>Publicação:</strong> Communications of the ACM, vol. 15, nº 12, p. 1053–1058, dezembro de 1972</p>
+          <p><strong>Conceito central:</strong> modularização e ocultamento de informação (<em>information hiding</em>)</p>
+
+          <h4>Resumo</h4>
+          <p>
+            Neste trabalho seminal, David Parnas compara duas maneiras diferentes de dividir um
+            mesmo sistema em módulos. A primeira divide o código seguindo a ordem das etapas de
+            execução (como um fluxograma); a segunda organiza cada módulo ao redor de uma decisão
+            de projeto que pode mudar no futuro, escondendo detalhes internos atrás de interfaces
+            bem definidas.
+          </p>
+          <p>
+            O autor demonstra que a segunda abordagem reduz o impacto de futuras alterações, facilita
+            o trabalho paralelo de equipes e torna o sistema mais compreensível.
+          </p>
+
+          <h4>Por que esse artigo é importante?</h4>
+          <p>
+            As ideias de Parnas são a base do encapsulamento, da orientação a objetos, do baixo
+            acoplamento e das arquiteturas modernas em camadas e microsserviços estudadas em projeto
+            de sistemas.
+          </p>
+
+          <h4>Pergunta para reflexão</h4>
+          <p>
+            Quando uma regra de cálculo ou formato de armazenamento muda em um sistema, quais sinais
+            indicam que a modularização foi bem ou mal projetada?
+          </p>
+
+          <a href="https://doi.org/10.1145/361598.361623" target="_blank" rel="noopener noreferrer" class="btn-link">
+            Acessar artigo na ACM (DOI) ↗
+          </a>
+        </article>
+
+        <h3>Atividade de Leitura</h3>
+        <p>Após a leitura dos resumos e dos textos originais, responda às questões abaixo:</p>
+        <ol class="lista-padrao">
+          <li>Qual é a diferença entre complexidade essencial e complexidade acidental segundo Frederick Brooks?</li>
+          <li>Por que a prototipagem rápida ajuda a reduzir erros na etapa de levantamento de requisitos?</li>
+          <li>O que significa ocultamento de informação (<em>information hiding</em>) proposto por David Parnas?</li>
+          <li>De que maneira alta coesão e baixo acoplamento facilitam a manutenção de um sistema ao longo dos anos?</li>
+        </ol>
+
+        <a href="#topo" class="btn-topo">⬆ Voltar ao Topo</a>
+      </section>
+
+      <!-- =====================================================
+           3. CASES
+      ====================================================== -->
+      <section id="cases" class="secao-aba" aria-labelledby="titulo-cases">
+        <h2 id="titulo-cases">3. Case de Sucesso</h2>
+
+        <p>
+          Grandes sistemas públicos e financeiros ilustram na prática como requisitos bem definidos
+          e decisões arquiteturais moldam o sucesso de uma solução. Um exemplo brasileiro de grande
+          alcance é o <strong>Pix</strong>, infraestrutura de pagamentos instantâneos projetada e
+          operada pelo Banco Central do Brasil.
+        </p>
+
+        <div class="caixa-bloco">
+          <h3>Pix (Banco Central do Brasil): Requisitos e Arquitetura de um Sistema Crítico</h3>
+
+          <h4>O problema inicial</h4>
+          <p>
+            Antes do Pix, transferências eletrônicas tradicionais (como TED e DOC) apresentavam
+            restrições de horário, dias úteis, custos elevados para usuários e empresas e grande
+            quantidade de dados necessários para cada operação (banco, agência, conta e CPF/CNPJ).
+          </p>
+          <p>
+            O desafio de análise e projeto não era apenas criar mais um meio de pagamento, mas
+            projetar uma infraestrutura pública capaz de conectar centenas de instituições
+            financeiras diferentes com operação contínua, interoperabilidade, segurança e experiência
+            simples para o cidadão.
+          </p>
+
+          <h4>Requisitos críticos levantados</h4>
+          <ul class="lista-padrao">
+            <li><strong>Funcionais:</strong> iniciação por chaves amigáveis ou QR Code, validação de conta destino, liquidação imediata e devolução em casos previstos.</li>
+            <li><strong>Disponibilidade (RNF):</strong> operação contínua 24 horas por dia, 7 dias por semana, incluindo feriados.</li>
+            <li><strong>Desempenho (RNF):</strong> liquidação e confirmação em poucos segundos mesmo em períodos de pico.</li>
+            <li><strong>Interoperabilidade (RNF):</strong> padrões abertos e APIs uniformes para bancos tradicionais, cooperativas e fintechs.</li>
+            <li><strong>Segurança e rastreabilidade (RNF):</strong> criptografia, controle de limites, auditoria e mecanismos de prevenção a fraudes.</li>
+          </ul>
+
+          <h4>A solução arquitetural (3 pilares)</h4>
+          <p>
+            O projeto separou claramente responsabilidades em componentes especializados, permitindo
+            evoluir o ecossistema sem reconstruir o núcleo do sistema:
+          </p>
+          <div class="grade-cards grade-cards-3">
+            <article class="card-item">
+              <span class="card-etiqueta">Camada 1</span>
+              <h4>Apps Participantes</h4>
+              <p>Interface de bancos e fintechs onde o usuário inicia o pagamento via chave Pix ou QR Code.</p>
+            </article>
+            <article class="card-item">
+              <span class="card-etiqueta">Camada 2</span>
+              <h4>DICT</h4>
+              <p>Diretório que traduz a chave amigável (CPF, e-mail, celular ou aleatória) nos dados da conta destino.</p>
+            </article>
+            <article class="card-item">
+              <span class="card-etiqueta">Camada 3</span>
+              <h4>SPI</h4>
+              <p>Núcleo central do Banco Central responsável pela liquidação bruta em tempo real, 24h por dia.</p>
+            </article>
+          </div>
+
+          <h4>O que esse case ensina para APS?</h4>
+          <ul class="lista-padrao">
+            <li>Requisitos não funcionais (disponibilidade, latência e segurança) definem a arquitetura tanto quanto as telas e funcionalidades.</li>
+            <li>Separar responsabilidades em módulos claros (como DICT e SPI) facilita escalabilidade e manutenção.</li>
+            <li>Padronizar interfaces de integração (APIs) é essencial quando múltiplos sistemas externos precisam conversar entre si.</li>
+            <li>Projetos bem estruturados nascem com um escopo central sólido e preparados para evoluir ao longo do tempo.</li>
+          </ul>
+
+          <h4>Questão para discussão</h4>
+          <p>
+            Se o cadastro de chaves (DICT) e a liquidação financeira (SPI) tivessem sido construídos
+            como um único módulo rígido, quais problemas de desempenho, manutenção e evolução poderiam
+            surgir?
+          </p>
+
+          <a href="https://www.bcb.gov.br/estabilidadefinanceira/pix" target="_blank" rel="noopener noreferrer"
+            class="btn-link">
+            Consultar página oficial do Pix (BCB) ↗
+          </a>
+        </div>
+
+        <a href="#topo" class="btn-topo">⬆ Voltar ao Topo</a>
+      </section>
+
+      <!-- =====================================================
+           4. VÍDEOS
+      ====================================================== -->
+      <section id="videos" class="secao-aba" aria-labelledby="titulo-videos">
+        <h2 id="titulo-videos">4. Vídeos Educativos</h2>
+
+        <p>
+          Os conteúdos audiovisuais abaixo complementam o estudo teórico, ajudando a visualizar
+          como requisitos de negócio são transformados em diagramas UML e decisões de projeto.
+        </p>
+
+        <div class="caixa-bloco">
+          <h3>Vídeo 1: Curso de UML — Introdução, Casos de Uso e Diagrama de Classes</h3>
+          <p><strong>Canal:</strong> Bóson Treinamentos</p>
+          <p>
+            <strong>Objetivo Didático:</strong> apresentar a linguagem UML (Unified Modeling
+            Language) e demonstrar, passo a passo, como estruturar diagramas de casos de uso,
+            classes e sequência em projetos de sistemas.
+          </p>
+
+          <h4>Resumo</h4>
+          <p>
+            As aulas explicam por que a UML se tornou um vocabulário visual comum para equipes de
+            desenvolvimento. São apresentados os elementos básicos de cada diagrama: atores, casos
+            de uso, relacionamentos (<code>include</code> e <code>extend</code>), classes, atributos,
+            métodos, visibilidade e multiplicidade.
+          </p>
+          <p>
+            Ao assistir, observe como o diagrama não substitui o diálogo com o cliente, mas organiza
+            o entendimento da equipe antes da codificação.
+          </p>
+
+          <a href="https://www.youtube.com/results?search_query=Boson+Treinamentos+Curso+de+UML" target="_blank"
+            rel="noopener noreferrer" class="btn-link">
+            Assistir no YouTube ↗
+          </a>
+        </div>
+
+        <div class="caixa-bloco">
+          <h3>Vídeo 2: Engenharia de Requisitos e Análise de Sistemas</h3>
+          <p><strong>Canal:</strong> UNIVESP (Universidade Virtual do Estado de São Paulo)</p>
+          <p>
+            <strong>Objetivo Didático:</strong> explicar o processo de levantamento, classificação,
+            especificação e validação de requisitos no ciclo de desenvolvimento de software.
+          </p>
+
+          <h4>Resumo</h4>
+          <p>
+            O material aborda a diferença prática entre requisitos funcionais, não funcionais e
+            regras de negócio, apresentando técnicas de elicitação como entrevistas, brainstorming e
+            prototipagem. Também discute como requisitos ambíguos ou incompletos elevam custos e
+            atrasos nas fases finais do projeto.
+          </p>
+
+          <h4>Questão para reflexão</h4>
+          <p>
+            Por que um mesmo sistema pode precisar tanto de diagramas comportamentais (como Casos de
+            Uso) quanto de diagramas estruturais (como Diagrama de Classes)?
+          </p>
+
+          <a href="https://www.youtube.com/results?search_query=UNIVESP+Engenharia+de+Requisitos+Engenharia+de+Software"
+            target="_blank" rel="noopener noreferrer" class="btn-link">
+            Assistir no YouTube ↗
+          </a>
+        </div>
+
+        <h3>Atividade após os vídeos</h3>
+        <ol class="lista-padrao">
+          <li>Cite três requisitos funcionais e dois requisitos não funcionais para um sistema de biblioteca universitária.</li>
+          <li>Explique a diferença entre os relacionamentos <code>&lt;&lt;include&gt;&gt;</code> e <code>&lt;&lt;extend&gt;&gt;</code> em um diagrama de casos de uso.</li>
+          <li>Quais informações obrigatórias costumam compor cada retângulo de uma classe em um Diagrama de Classes UML?</li>
+          <li>Em que momento do projeto o Diagrama de Sequência traz mais clareza para a equipe de programação?</li>
+        </ol>
+
+        <a href="#topo" class="btn-topo">⬆ Voltar ao Topo</a>
+      </section>
+
+      <!-- =====================================================
+           5. SEMINÁRIOS
+      ====================================================== -->
+      <section id="seminarios" class="secao-aba" aria-labelledby="titulo-seminarios">
+        <h2 id="titulo-seminarios">5. Registro de Seminário</h2>
+
+        <div class="caixa-bloco">
+          <h3>Tema: Falhas de Requisitos e seus Impactos em Projetos de Software</h3>
+
+          <h4>Contextualização</h4>
+          <p>
+            Grande parte dos atrasos, estouros de orçamento e sistemas abandonados nas empresas não
+            acontece por incapacidade da linguagem de programação, mas por falhas na etapa de
+            análise: requisitos mal compreendidos, stakeholders importantes não ouvidos, regras de
+            negócio implícitas e mudanças de escopo sem controle.
+          </p>
+          <p>
+            Corrigir um erro de entendimento ainda no levantamento ou no protótipo custa muito menos
+            do que refazer bancos de dados, APIs e telas quando o sistema já está em produção.
+          </p>
+
+          <h4>Objetivo do seminário</h4>
+          <p>
+            Analisar as principais causas de falhas na Engenharia de Requisitos e discutir práticas
+            de modelagem, prototipagem e validação contínua que aumentam a chance de sucesso de um
+            sistema de informação.
+          </p>
+
+          <h4>Roteiro da apresentação</h4>
+          <ol class="lista-padrao">
+            <li><strong>Introdução:</strong> por que planejar antes de programar é decisivo em projetos reais.</li>
+            <li><strong>Tipos de requisitos:</strong> diferenças práticas entre RF, RNF e regras de negócio com exemplos.</li>
+            <li><strong>Erros comuns no levantamento:</strong> ambiguidade, suposições não validadas e comunicação falha com usuários.</li>
+            <li><strong>Custo da mudança:</strong> comparação entre corrigir um erro na análise, no projeto e após a entrega.</li>
+            <li><strong>Boas práticas:</strong> entrevistas estruturadas, protótipos navegáveis, diagramas claros e validação incremental.</li>
+            <li><strong>Modelos tradicionais e ágeis:</strong> como a análise e o projeto acontecem tanto em cascata quanto em sprints ágeis.</li>
+            <li><strong>Conclusão:</strong> papel do analista como mediador entre as necessidades do negócio e a solução técnica.</li>
+          </ol>
+
+          <h4>Síntese das discussões</h4>
+          <p>
+            A análise evidencia que documentar bem não significa produzir relatórios extensos que
+            ninguém lê, mas manter artefatos claros, objetivos e atualizados que alinhem cliente e
+            equipe técnica. Mesmo em equipes ágeis, requisitos bem escritos e decisões arquiteturais
+            conscientes continuam indispensáveis.
+          </p>
+          <p>
+            <em>Nota para a turma:</em> após a apresentação em sala, complemente esta síntese com os
+            exemplos reais e os argumentos levantados durante o debate.
+          </p>
+
+          <h4>Perguntas para debate</h4>
+          <ul class="lista-padrao">
+            <li>Como lidar com um cliente que diz "eu só vou saber o que quero quando vir o sistema pronto"?</li>
+            <li>Qual é o nível ideal de documentação em um projeto pequeno versus um sistema corporativo crítico?</li>
+            <li>Por que ignorar requisitos não funcionais (como desempenho e segurança) no início costuma gerar retrabalho severo?</li>
+            <li>O uso de metodologias ágeis elimina a necessidade de modelagem e projeto arquitetural?</li>
+            <li>Como priorizar requisitos quando o prazo é curto e todas as áreas consideram suas demandas urgentes?</li>
+          </ul>
+
+          <h4>Conclusão do seminário</h4>
+          <p>
+            Projetar um sistema com qualidade depende de compreender profundamente o problema antes
+            de escolher frameworks ou escrever código. Análise e projeto bem conduzidos reduzem
+            incertezas, alinham expectativas e sustentam a evolução segura do software.
+          </p>
+        </div>
+
+        <a href="#topo" class="btn-topo">⬆ Voltar ao Topo</a>
+      </section>
+
+      <!-- =====================================================
+           6. STORYTELLING
+      ====================================================== -->
+      <section id="storytelling" class="secao-aba" aria-labelledby="titulo-storytelling">
+        <h2 id="titulo-storytelling">6. Storytelling: Do Caos no Código ao Sistema Planejado</h2>
+
+        <p>
+          O cenário didático hipotético abaixo acompanha a evolução de um projeto realístico em
+          quatro etapas, ilustrando o impacto prático de aplicar Análise e Projeto de Sistemas antes
+          da codificação.
+        </p>
+
+        <div class="grade-cards">
+          <article class="card-item">
+            <span class="card-etiqueta">Etapa 01 · Contexto</span>
+            <h4>A pressa em começar programando</h4>
+            <p>
+              Uma clínica odontológica regional decide substituir agendas de papel e planilhas por
+              um sistema próprio de agendamentos, prontuários e faturamento. Empolgada, a equipe
+              começa a programar telas e criar tabelas já na primeira semana, baseada apenas em uma
+              conversa informal com o gerente.
+            </p>
+          </article>
+
+          <article class="card-item">
+            <span class="card-etiqueta">Etapa 02 · Conflito</span>
+            <h4>O retrabalho na primeira entrega</h4>
+            <p>
+              Dois meses depois, recepcionistas e dentistas apontam falhas críticas: a agenda não
+              permite encaixes nem bloqueio por cadeira, o prontuário exige histórico por
+              procedimento e convênios têm regras distintas. Com o código fortemente acoplado, cada
+              ajuste quebra relatórios financeiros.
+            </p>
+          </article>
+
+          <article class="card-item">
+            <span class="card-etiqueta">Etapa 03 · Decisão</span>
+            <h4>Aplicar Análise e Projeto de Sistemas</h4>
+            <p>
+              A equipe pausa a codificação para entrevistar todos os perfis de usuários, documentar
+              RF, RNF (incluindo proteção de dados conforme a LGPD) e regras de negócio. Em seguida,
+              valida protótipos, desenha Casos de Uso e reorganiza o sistema em camadas com um
+              Diagrama de Classes.
+            </p>
+          </article>
+
+          <article class="card-item">
+            <span class="card-etiqueta">Etapa 04 · Resultado</span>
+            <h4>Entregas previsíveis e evolução limpa</h4>
+            <p>
+              Com os requisitos validados antes da nova rodada de código, o sistema passa a refletir
+              o fluxo real da clínica. Ao adicionar confirmação de consultas por mensagem, um novo
+              módulo de notificação é acoplado sem alterar prontuários nem faturamento.
+            </p>
+          </article>
+        </div>
+
+        <div class="caixa-destaque">
+          <h3>Aprendizado</h3>
+          <p>
+            O episódio mostra que "começar programando rápido" sem análise costuma tornar o projeto
+            mais lento no médio prazo. Ouvir quem usa o sistema no dia a dia, validar modelos simples
+            e separar bem as responsabilidades transforma o desenvolvimento em um processo previsível
+            e sustentável.
+          </p>
+
+          <h4>Questões para reflexão</h4>
+          <ul class="lista-padrao">
+            <li>Quais stakeholders precisavam ter sido ouvidos desde o início do projeto da clínica?</li>
+            <li>Que diagramas UML ajudariam a evitar o conflito entre agenda, prontuário e faturamento?</li>
+            <li>Quais requisitos não funcionais são indispensáveis em um sistema que armazena dados de saúde?</li>
+            <li>Por que separar regras de negócio da camada de interface reduziu o impacto de novas funcionalidades?</li>
+            <li>Como validar requisitos cedo sem burocratizar demais o início de um projeto pequeno?</li>
+          </ul>
+        </div>
+
+        <a href="#topo" class="btn-topo">⬆ Voltar ao Topo</a>
+      </section>
+    </div>
+
+    <footer class="rodape">
+      <p>Análise e Projeto de Sistemas — Sistemas de Informação (ISULPAR)</p>
+    </footer>
+
+  </main>
+</body>
+
+</html>
