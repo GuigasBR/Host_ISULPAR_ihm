@@ -3,7 +3,7 @@ export class ProjetoModel {
     this.projetos = [
       {
         id: 1,
-        nome: "Interação Humano-Computador",
+        nome: "Interação Homem-Máquina",
         equipe: "Edinei, Guilherme e Equipe",
         status: "publicado",
         url: "disciplinas/disciplina-ihm.html"
@@ -60,13 +60,13 @@ export class ProjetoModel {
       {
         id: 9,
         nome: "Inteligência Artificial",
-        equipe: "Rafael e Valmir",
+        equipe: "Rafael Farias e Valmir Rocha",
         status: "publicado",
         url: "disciplinas/disciplina-9.html"
       },
       {
         id: 10,
-        nome: "Redes de Computadores 2",
+        nome: "Redes de Computadores II",
         equipe: "Miguel Colodel, Nykollas Armindo e Vitor Brunetto",
         status: "publicado",
         url: "disciplinas/redes-2/redes.html"
