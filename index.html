@@ -64,10 +64,191 @@
         <button id="btn-copiar-modelo" class="botao-aba">Copiar Modelo</button>
       </div>
     </section>
+
+    <!-- Seção Institucional: Conheça a ISULPAR (dados oficiais de isulpar.edu.br) -->
+    <section class="painel-isulpar" id="conheca-isulpar" aria-labelledby="titulo-isulpar">
+      <div class="painel-cabecalho">
+        <h2 id="titulo-isulpar">🎓 Conheça a ISULPAR — Ensino Superior no Litoral do Paraná</h2>
+        <a href="https://isulpar.edu.br/" target="_blank" rel="noopener noreferrer" class="btn-secundario">
+          Acessar Site Oficial ↗
+        </a>
+      </div>
+
+      <p class="isulpar-descricao">
+        Fundado em 1999 e credenciado pelo MEC, o <strong>Instituto Superior do Litoral do Paraná (ISULPAR)</strong>
+        oferece ensino presencial em Paranaguá, no centro do polo portuário do Paraná — integrando
+        <strong>Graduação</strong>, <strong>Pós-Graduação</strong>, <strong>Cursos de Extensão</strong>,
+        <strong>Ensino Médio (Colégio ISULPAR)</strong> e <strong>Centro de Inovações</strong>.
+      </p>
+
+      <div class="isulpar-destaques">
+        <article class="destaque-card">
+          <h3>🏛️ Presencial em Paranaguá</h3>
+          <p>
+            Aulas presenciais com foco prático, corpo docente experiente e coordenação próxima para acompanhar sua
+            jornada acadêmica no litoral paranaense.
+          </p>
+        </article>
+        <article class="destaque-card">
+          <h3>🚀 Conexão com o Mercado</h3>
+          <p>
+            No centro do polo portuário e logístico do Paraná, conectando tecnologia, gestão, direito e inovação às
+            demandas reais da região.
+          </p>
+        </article>
+        <article class="destaque-card">
+          <h3>📚 Formação Completa</h3>
+          <p>
+            Do Ensino Médio à Graduação, Pós-Graduação e Extensão, com incentivo à pesquisa, projetos aplicados e
+            desenvolvimento regional sustentável.
+          </p>
+        </article>
+      </div>
+
+      <div class="isulpar-cursos">
+        <p class="isulpar-cursos-titulo"><strong>9 Cursos de Graduação Presencial:</strong></p>
+        <ul class="lista-cursos-badges" aria-label="Cursos de graduação oferecidos pela ISULPAR">
+          <li><span class="badge badge-ativo">Sistemas de Informação</span></li>
+          <li><span class="badge badge-curso">Administração</span></li>
+          <li><span class="badge badge-curso">Arquitetura e Urbanismo</span></li>
+          <li><span class="badge badge-curso">Comunicação Social</span></li>
+          <li><span class="badge badge-curso">Direito</span></li>
+          <li><span class="badge badge-curso">Gestão Financeira</span></li>
+          <li><span class="badge badge-curso">Gestão Logística</span></li>
+          <li><span class="badge badge-curso">Gestão Portuária</span></li>
+          <li><span class="badge badge-curso">Pedagogia</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Seção de Cadastro de Leads e Comentários (Formspree) -->
+    <section class="painel-formulario" id="contato" aria-labelledby="titulo-contato">
+      <div class="formulario-wrapper">
+        <div class="formulario-cabecalho">
+          <h2 id="titulo-contato">📬 Cadastro de Interesse e Comentários</h2>
+          <p>
+            Quer saber mais sobre os cursos da ISULPAR ou deixar sua sugestão sobre o portal? Conte para nós o que você
+            gostaria de estudar ou compartilhe seu comentário.
+          </p>
+        </div>
+
+        <!-- Envio integrado ao Formspree (persistência dos leads e comentários) -->
+        <form id="form-contato" class="formulario-contato" action="https://formspree.io/f/myewrwjp" method="POST"
+          novalidate>
+          <input type="hidden" id="contato-avaliacao" name="avaliacao_site" value="">
+          <div class="formulario-linha">
+            <div class="campo-grupo">
+              <label for="contato-nome">
+                Nome / Identificação <span class="obrigatorio" aria-hidden="true">*</span>
+              </label>
+              <input type="text" id="contato-nome" name="nome" class="campo-entrada"
+                placeholder="Digite seu nome completo" autocomplete="name" required aria-required="true"
+                aria-describedby="erro-nome">
+              <span class="mensagem-erro" id="erro-nome" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="contato-email">
+                E-mail <span class="obrigatorio" aria-hidden="true">*</span>
+              </label>
+              <input type="email" id="contato-email" name="email" class="campo-entrada"
+                placeholder="seuemail@exemplo.com" autocomplete="email" required aria-required="true"
+                aria-describedby="erro-email">
+              <span class="mensagem-erro" id="erro-email" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="contato-mensagem">
+              Interesse em cursos, comentário ou sugestão <span class="obrigatorio" aria-hidden="true">*</span>
+            </label>
+            <textarea id="contato-mensagem" name="mensagem" class="campo-entrada campo-textarea" rows="5"
+              placeholder="Ex.: O que você gostaria de estudar na faculdade? Deixe também comentários, dúvidas ou sugestões sobre os projetos..."
+              required aria-required="true" aria-describedby="erro-mensagem"></textarea>
+            <span class="mensagem-erro" id="erro-mensagem" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="formulario-acoes">
+            <button type="submit" id="btn-enviar-contato" class="btn-primario btn-enviar">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-texto">Enviar Mensagem</span>
+            </button>
+          </div>
+
+          <div id="feedback-contato" class="feedback-formulario" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <footer class="rodape">
-    <p>Sistemas de Informação — Instituto Superior do Litoral do Paraná (ISULPAR)</p>
+  <footer class="rodape" aria-label="Informações de contato, redes sociais e avaliação">
+    <div class="rodape-container">
+      <div class="rodape-grade">
+        <!-- Coluna 1: Contato Oficial da Secretaria -->
+        <section class="rodape-bloco" aria-labelledby="rodape-contato-titulo">
+          <h2 id="rodape-contato-titulo">📞 Secretaria e Contato ISULPAR</h2>
+          <ul class="rodape-lista-contato">
+            <li>
+              <strong>Secretaria (Telefone):</strong>
+              <a href="tel:+554131333105">(41) 3133-3105</a>
+            </li>
+            <li>
+              <strong>Atendimento (WhatsApp):</strong>
+              <a href="https://wa.me/5541988469402" target="_blank" rel="noopener noreferrer">(41) 98846-9402</a>
+            </li>
+            <li>
+              <strong>Horário:</strong> Segunda a Sexta, das 8h às 20h
+            </li>
+            <li>
+              <strong>Endereço:</strong> Rua João Eugênio, 534 — Paranaguá – PR, CEP 83203-340
+            </li>
+            <li>
+              <strong>Portal Oficial:</strong>
+              <a href="https://isulpar.edu.br/" target="_blank" rel="noopener noreferrer">isulpar.edu.br</a>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Coluna 2: QR Code Oficial do Instagram -->
+        <section class="rodape-bloco rodape-instagram" aria-labelledby="rodape-instagram-titulo">
+          <h2 id="rodape-instagram-titulo">📱 Instagram Oficial</h2>
+          <a href="https://www.instagram.com/isulparoficial/" target="_blank" rel="noopener noreferrer"
+            class="qrcode-link" aria-label="Abrir perfil oficial da ISULPAR no Instagram (@isulparoficial)">
+            <div class="qrcode-moldura">
+              <img src="imagens/qrcode-instagram-isulpar.svg"
+                alt="QR Code para acessar o Instagram oficial da faculdade ISULPAR (@isulparoficial)" width="144"
+                height="144" loading="lazy">
+            </div>
+            <span class="qrcode-handle">@isulparoficial</span>
+          </a>
+          <p class="qrcode-legenda">Aponte a câmera do celular ou clique para seguir a ISULPAR.</p>
+        </section>
+
+        <!-- Coluna 3: Avaliação Rápida e Feedback -->
+        <section class="rodape-bloco rodape-avaliacao" aria-labelledby="rodape-avaliacao-titulo">
+          <h2 id="rodape-avaliacao-titulo">⭐ Você gostou do site?</h2>
+          <p class="avaliacao-subtitulo">
+            Avalie rapidamente o Portal Acadêmico e os projetos de Sistemas de Informação:
+          </p>
+          <div class="avaliacao-botoes" role="group" aria-label="Avaliação rápida do site">
+            <button type="button" class="btn-avaliacao" data-avaliacao="gostei" aria-pressed="false">
+              👍 Sim, gostei!
+            </button>
+            <button type="button" class="btn-avaliacao" data-avaliacao="melhorar" aria-pressed="false">
+              💡 Pode melhorar
+            </button>
+          </div>
+          <p id="avaliacao-resposta" class="avaliacao-resposta" role="status" aria-live="polite" hidden></p>
+          <a href="#contato" id="link-deixar-feedback" class="link-feedback-rodape">
+            💬 Deixe seu feedback detalhado ↑
+          </a>
+        </section>
+      </div>
+
+      <div class="rodape-base">
+        <p>Sistemas de Informação — Instituto Superior do Litoral do Paraná (ISULPAR) • Paranaguá – PR</p>
+      </div>
+    </div>
   </footer>
 
   <!-- Carrega o ponto de entrada MVC usando módulos nativos do ES6 -->
