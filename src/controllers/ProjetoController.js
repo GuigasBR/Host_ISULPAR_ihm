@@ -9,7 +9,8 @@ export class ProjetoController {
   }
 
   inicializar() {
-    // Carrega todos os cartões ao abrir a página
+    // Atualiza os contadores dinamicamente e carrega todos os cartões ao abrir a página
+    this.view.atualizarContadores(this.model.obterContagens());
     this.filtrarProjetos("todos");
     this._registrarEventos();
   }

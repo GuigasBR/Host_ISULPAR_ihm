@@ -34,7 +34,7 @@ export class ProjetoModel {
         nome: "Sistemas Operacionais",
         equipe: "Yuri Cesar e João Gabriel",
         status: "publicado",
-        url: "disciplinas/sistemas_operacionais/disciplina-5.html"
+        url: "disciplinas/sistemas_operacionais/index.html"
       },
       {
         id: 6,
@@ -91,5 +91,13 @@ export class ProjetoModel {
   listarPorFiltro(filtro = "todos") {
     if (filtro === "todos") return this.projetos;
     return this.projetos.filter((projeto) => projeto.status === filtro);
+  }
+
+  obterContagens() {
+    return {
+      todos: this.projetos.length,
+      publicado: this.listarPorFiltro("publicado").length,
+      reservado: this.listarPorFiltro("reservado").length
+    };
   }
 }

@@ -26,15 +26,14 @@
   </header>
 
   <main class="container-principal">
-    <!-- Barra de filtro reutilizando o estilo de abas do projeto base -->
+    <!-- Barra de filtro com contadores atualizados automaticamente pelo ProjetoModel.js -->
     <nav class="menu-abas centralizado" aria-label="Filtrar disciplinas">
-      <!-- Altere de (9) para (10) ou (11) conforme o total no seu ProjetoModel.js -->
-      <button class="botao-aba ativo" data-filtro="todos">Todas as Disciplinas (11)</button>
-      <button class="botao-aba" data-filtro="publicado">Projetos Publicados</button>
-      <button class="botao-aba" data-filtro="reservado">Espaços Reservados</button>
+      <button class="botao-aba ativo" data-filtro="todos">Todas as Disciplinas <span data-contador="todos"></span></button>
+      <button class="botao-aba" data-filtro="publicado">Projetos Publicados <span data-contador="publicado"></span></button>
+      <button class="botao-aba" data-filtro="reservado">Espaços Reservados <span data-contador="reservado"></span></button>
     </nav>
 
-    <!-- A View injetará os 9 cartões dentro desta seção -->
+    <!-- A View injetará os cartões das disciplinas dentro desta seção -->
     <section id="grade" aria-live="polite"></section>
 
     <!-- Espaço reservado para os alunos pegarem o código e enviarem os seus links -->

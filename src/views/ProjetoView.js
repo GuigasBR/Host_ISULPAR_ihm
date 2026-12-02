@@ -51,6 +51,17 @@ export class ProjetoView {
     });
   }
 
+  // Atualiza automaticamente os contadores nos botões de filtro
+  atualizarContadores(contagens) {
+    this.botoesFiltro.forEach((botao) => {
+      const filtro = botao.dataset.filtro;
+      const contador = botao.querySelector("[data-contador]");
+      if (contador && typeof contagens[filtro] === "number") {
+        contador.textContent = `(${contagens[filtro]})`;
+      }
+    });
+  }
+
   // Feedback visual ao copiar o bloco de código
   exibirFeedbackCopia() {
     if (!this.botaoCopiar) return;
