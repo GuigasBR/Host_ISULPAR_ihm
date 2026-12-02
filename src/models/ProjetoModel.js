@@ -4,9 +4,9 @@ export class ProjetoModel {
       {
         id: 1,
         nome: "Interação Homem-Máquina",
-        equipe: "Edinei, Guilherme e Equipe",
+        equipe: "Igor Fernandes e Júlia Moreira",
         status: "publicado",
-        url: "disciplinas/disciplina-ihm.html"
+        url: "disciplinas/interacao/index.html"
       },
       {
         id: 2,
