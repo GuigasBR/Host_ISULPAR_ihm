@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2138">
+  <meta name="description" content="Base de conhecimento acadêmica da disciplina de Linguagens de Programação no Portal de Projetos do ISULPAR.">
+  <title>Linguagens de Programação | Base de Conhecimento ISULPAR</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    :root {
+      --azul-escuro: #0b2138;
+      --azul-medio: #163a5f;
+      --azul-destaque: #1d5fa7;
+      --dourado: #d4a017;
+      --fundo: #f3f6fa;
+      --superficie: #ffffff;
+      --borda: #dce4ee;
+      --texto: #1e293b;
+      --texto-suave: #475569;
+      --sombra: 0 10px 28px rgba(11, 33, 56, 0.08);
+      --raio: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #e9eff7 0%, var(--fundo) 260px);
+      color: var(--texto);
+      line-height: 1.7;
+    }
+
+    .conteudo {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .link-voltar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--azul-escuro);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--borda);
+      transition: all 0.2s ease;
+      margin-bottom: 20px;
+    }
+
+    .link-voltar:hover {
+      background: var(--azul-escuro);
+      color: #ffffff;
+      border-color: var(--azul-escuro);
+      transform: translateX(-2px);
+    }
+
+    .cabecalho-disciplina {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cabecalho-disciplina::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(212, 160, 23, 0.22) 0%, rgba(212, 160, 23, 0) 70%);
+      pointer-events: none;
+    }
+
+    .marca-isulpar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .marca-isulpar img {
+      display: block;
+      max-width: 155px;
+      height: auto;
+    }
+
+    .cabecalho-selo {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .cabecalho-texto h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .cabecalho-texto p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .menu-abas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--superficie);
+      padding: 12px;
+      border-radius: var(--raio);
+      border: 1px solid var(--borda);
+      box-shadow: 0 4px 14px rgba(11, 33, 56, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .botao-aba {
+      flex: 1 1 auto;
+      min-width: 110px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--texto-suave);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 11px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .botao-aba:hover {
+      background: #edf3fa;
+      color: var(--azul-escuro);
+    }
+
+    .botao-aba.ativo {
+      background: var(--azul-escuro);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(11, 33, 56, 0.2);
+    }
+
+    .secao-aba {
+      display: none;
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 32px;
+      box-shadow: var(--sombra);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .secao-aba.ativa {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .secao-aba h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      font-size: 1.6rem;
+      color: var(--azul-escuro);
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .secao-aba h3 {
+      margin-top: 26px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--azul-medio);
+    }
+
+    .secao-aba h4 {
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+      color: var(--azul-destaque);
+    }
+
+    .secao-aba p {
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: var(--texto);
+    }
+
+    .caixa-destaque,
+    .caixa-bloco {
+      background: #f8fafd;
+      border: 1px solid var(--borda);
+      border-left: 5px solid var(--azul-destaque);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin: 22px 0;
+    }
+
+    .caixa-destaque {
+      border-left-color: var(--dourado);
+      background: #fcfcfd;
+    }
+
+    .caixa-destaque h3,
+    .caixa-bloco h3 {
+      margin-top: 0;
+      color: var(--azul-escuro);
+    }
+
+    .lista-padrao {
+      padding-left: 22px;
+      margin: 12px 0 18px;
+    }
+
+    .lista-padrao li {
+      margin-bottom: 8px;
+      color: var(--texto);
+    }
+
+    .lista-padrao li strong {
+      color: var(--azul-escuro);
+    }
+
+    code {
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      background: #e8eef6;
+      color: var(--azul-escuro);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    a {
+      color: var(--azul-destaque);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--azul-escuro);
+    }
+
+    .tabela-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      background: #ffffff;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    th {
+      background: var(--azul-escuro);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafd;
+    }
+
+    .btn-topo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+      padding: 10px 18px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--azul-escuro);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-topo:hover {
+      background: var(--azul-escuro);
+      color: #ffffff;
+      border-color: var(--azul-escuro);
+    }
+
+    @media (max-width: 720px) {
+      .cabecalho-disciplina {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+      }
+
+      .secao-aba {
+        padding: 22px 18px;
+      }
+
+      .botao-aba {
+        min-width: calc(50% - 10px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="conteudo" id="topo">
+
+    <!-- Link para voltar à grade inicial de cartões -->
+    <a href="../index.html" class="link-voltar">
+      ← Voltar às disciplinas
+    </a>
+
+    <header class="cabecalho-disciplina">
+      <a class="marca-isulpar" href="../index.html" aria-label="Voltar ao Portal de Projetos do ISULPAR">
+        <img src="https://isulpar.edu.br/_next/image?url=%2Fmedia%2Fwp%2Flogo-texto.png&amp;w=256&amp;q=72" alt="Logo ISULPAR" width="180" height="66">
+      </a>
+      <div class="cabecalho-texto">
+        <span class="cabecalho-selo">Grupo de Ensino ISULPAR</span>
+        <h1>Linguagens de Programação</h1>
+        <p>Disciplina — Base de Conhecimento Acadêmica</p>
+      </div>
+    </header>
+
+    <!-- Menu de Abas Interativas -->
+    <nav class="menu-abas" aria-label="Seções da disciplina">
+      <button class="botao-aba ativo" onclick="abrirAba('ementa', this)">Ementa</button>
+      <button class="botao-aba" onclick="abrirAba('artigos', this)">Artigos</button>
+      <button class="botao-aba" onclick="abrirAba('cases', this)">Cases</button>
+      <button class="botao-aba" onclick="abrirAba('videos', this)">Vídeos</button>
+      <button class="botao-aba" onclick="abrirAba('seminarios', this)">Seminários</button>
+      <button class="botao-aba" onclick="abrirAba('storytelling', this)">Storytelling</button>
+    </nav>
+
+    <!-- 1. Ementa -->
+    <section id="ementa" class="secao-aba ativa">
+      <h2>1. Ementa da Disciplina</h2>
+
+      <p>
+        As Linguagens de Programação são o elo entre o raciocínio humano e a execução
+        computacional. Elas definem vocabulários, regras sintáticas e significados semânticos
+        que permitem descrever algoritmos, estruturar dados e construir sistemas de software
+        confiáveis, desde controladores embarcados até plataformas distribuídas em larga escala.
+      </p>
+
+      <p>
+        Estudar linguagens de programação vai muito além de decorar a sintaxe de uma ferramenta
+        específica. Trata-se de compreender os princípios que sustentam diferentes paradigmas,
+        como o código é traduzido para a máquina e quais critérios técnicos orientam a escolha
+        da linguagem mais adequada para cada problema.
+      </p>
+
+      <div class="caixa-destaque">
+        <h3>Ementa</h3>
+        <p><strong>Carga Horária:</strong> 80h</p>
+        <p>
+          Evolução histórica e classificação das linguagens de programação. Sintaxe, semântica
+          e critérios de avaliação de linguagens (legibilidade, capacidade de escrita e
+          confiabilidade). Paradigmas de programação: imperativo, estruturado, orientado a
+          objetos, funcional e lógico. Sistemas de tipos, escopo, tempo de vida e gerenciamento
+          de memória. Introdução à compilação, interpretação e máquinas virtuais. Concorrência,
+          tratamento de exceções e tendências em linguagens modernas.
+        </p>
+      </div>
+
+      <h3>Panorama Comparativo de Paradigmas</h3>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Paradigma</th>
+              <th>Foco Principal</th>
+              <th>Exemplos</th>
+              <th>Uso Comum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Imperativo / Estruturado</strong></td>
+              <td>Sequência de comandos e mudança de estado</td>
+              <td>C, Pascal, Go</td>
+              <td>Sistemas operacionais, embarcados, CLI</td>
+            </tr>
+            <tr>
+              <td><strong>Orientado a Objetos</strong></td>
+              <td>Encapsulamento, classes, objetos e interfaces</td>
+              <td>Java, C#, Kotlin</td>
+              <td>Sistemas corporativos, mobile, APIs</td>
+            </tr>
+            <tr>
+              <td><strong>Funcional</strong></td>
+              <td>Funções puras, imutabilidade e composição</td>
+              <td>Haskell, Elixir, F#</td>
+              <td>Concorrência, pipelines de dados, finanças</td>
+            </tr>
+            <tr>
+              <td><strong>Multiparadigma Moderno</strong></td>
+              <td>Combinação pragmática de segurança e expressão</td>
+              <td>Rust, Python, TypeScript</td>
+              <td>Web, IA, sistemas críticos e automação</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Objetivo Geral</h3>
+      <p>
+        Compreender os fundamentos teóricos e práticos das linguagens de programação, capacitando
+        o estudante a analisar, comparar e selecionar paradigmas e linguagens de forma crítica,
+        além de adquirir autonomia para aprender novas linguagens com rapidez e rigor técnico.
+      </p>
+
+      <h3>Objetivos Específicos</h3>
+      <ul class="lista-padrao">
+        <li>Compreender a evolução das linguagens, do código de máquina às linguagens de alto nível.</li>
+        <li>Diferenciar os principais paradigmas de programação e suas aplicações práticas.</li>
+        <li>Analisar o funcionamento de compiladores, interpretadores e ambientes híbridos (bytecode e JIT).</li>
+        <li>Entender sistemas de tipos (estático, dinâmico, forte e fraco) e seu impacto na confiabilidade do software.</li>
+        <li>Compreender mecanismos de gerenciamento de memória, como alocação manual, coleta de lixo e posse (ownership).</li>
+        <li>Avaliar critérios de qualidade de código, manutenibilidade, desempenho e portabilidade.</li>
+        <li>Comparar soluções de um mesmo problema escritas em linguagens e paradigmas distintos.</li>
+      </ul>
+
+      <h3>Principais Tópicos Estudados</h3>
+      <ul class="lista-padrao">
+        <li><strong>Fundamentos e História:</strong> linguagem de máquina, Assembly, Fortran, C, Lisp e a evolução das abstrações.</li>
+        <li><strong>Sintaxe e Semântica:</strong> gramáticas livres de contexto, notação BNF, análise léxica e árvores sintáticas.</li>
+        <li><strong>Paradigma Imperativo e Estruturado:</strong> fluxo de controle, subprogramas, modularização e estado mutável.</li>
+        <li><strong>Orientação a Objetos:</strong> encapsulamento, herança, polimorfismo, composição e interfaces.</li>
+        <li><strong>Programação Funcional:</strong> imutabilidade, funções puras, funções de ordem superior e recursão.</li>
+        <li><strong>Sistemas de Tipos e Memória:</strong> pilha (stack), heap, ponteiros, referências, garbage collection e segurança de memória.</li>
+        <li><strong>Execução de Programas:</strong> compilação antecipada (AOT), interpretação, compilação Just-in-Time (JIT) e WebAssembly.</li>
+        <li><strong>Concorrência e Paralelismo:</strong> threads, programação assíncrona, passagem de mensagens e prevenção de condições de corrida.</li>
+      </ul>
+
+      <h3>Possíveis Caminhos Profissionais</h3>
+      <ul class="lista-padrao">
+        <li><strong>Engenharia de Software (Back-end e Front-end):</strong> desenvolvimento de sistemas web, APIs e aplicações corporativas.</li>
+        <li><strong>Programação de Sistemas e Embarcados:</strong> criação de sistemas operacionais, drivers, firmwares e aplicações de alto desempenho.</li>
+        <li><strong>Engenharia de Compiladores e Ferramentas:</strong> desenvolvimento de compiladores, analisadores estáticos, linters e linguagens de domínio específico (DSLs).</li>
+        <li><strong>Arquitetura de Software:</strong> definição de tecnologias, padrões e decisões técnicas para projetos complexos.</li>
+        <li><strong>Segurança da Informação e Auditoria de Código:</strong> análise de vulnerabilidades ligadas à memória, tipagem e execução.</li>
+        <li><strong>Pesquisa e Ensino:</strong> investigação de novos modelos de computação, verificação formal e design de linguagens.</li>
+      </ul>
+
+      <button class="btn-topo" onclick="voltarAoTopo()">⬆ Voltar ao Topo</button>
+    </section>
+
+    <!-- 2. Artigos Científicos -->
+    <section id="artigos" class="secao-aba">
+      <h2>2. Artigos Científicos e Marcos Históricos</h2>
+
+      <p>
+        A história das linguagens de programação é marcada por artigos que transformaram
+        a maneira como escrevemos e estruturamos software. Os dois trabalhos abaixo são
+        referências clássicas que ajudaram a moldar a programação estruturada e o paradigma
+        funcional.
+      </p>
+
+      <article class="caixa-destaque">
+        <h3>Artigo 1: Go To Statement Considered Harmful</h3>
+        <p><strong>Autor:</strong> Edsger W. Dijkstra</p>
+        <p><strong>Ano:</strong> 1968</p>
+        <p><strong>Periódico:</strong> Communications of the ACM, volume 11, edição 3, páginas 147–148</p>
+        <p>
+          <strong>Link científico:</strong>
+          <a href="https://dl.acm.org/doi/10.1145/362929.362947" target="_blank" rel="noopener noreferrer">
+            Acessar o artigo na ACM Digital Library
+          </a>
+        </p>
+
+        <h4>Resumo</h4>
+        <p>
+          Nesta carta histórica, Edsger Dijkstra argumenta que o uso irrestrito da instrução
+          <code>goto</code> torna os programas difíceis de ler, compreender e verificar.
+          Segundo o autor, quanto mais saltos arbitrários existem no fluxo de execução, maior
+          é a distância entre o texto estático do programa e o processo dinâmico que ocorre
+          em tempo de execução.
+        </p>
+        <p>
+          Dijkstra defende que linguagens de alto nível devem oferecer estruturas claras de
+          controle — como condicionais, laços e procedimentos — que permitam raciocinar sobre
+          o comportamento do código de forma organizada e previsível.
+        </p>
+
+        <h4>Por que esse artigo é importante?</h4>
+        <p>
+          O texto consolidou os fundamentos da programação estruturada e influenciou o design
+          de praticamente todas as linguagens modernas. Ele também estabeleceu um princípio
+          central da Engenharia de Software: o código é escrito para ser lido e mantido por
+          pessoas, não apenas executado por máquinas.
+        </p>
+
+        <h4>Pergunta para reflexão</h4>
+        <p>
+          Quais práticas modernas de programação podem gerar o mesmo tipo de confusão de fluxo
+          que Dijkstra criticava no uso excessivo do <code>goto</code>?
+        </p>
+      </article>
+
+      <article class="caixa-destaque">
+        <h3>Artigo 2: Can Programming Be Liberated from the von Neumann Style?</h3>
+        <p><strong>Autor:</strong> John Backus</p>
+        <p><strong>Ano:</strong> 1978</p>
+        <p><strong>Periódico:</strong> Communications of the ACM, volume 21, edição 8, páginas 613–641</p>
+        <p>
+          <strong>Link científico:</strong>
+          <a href="https://dl.acm.org/doi/10.1145/359576.359579" target="_blank" rel="noopener noreferrer">
+            Acessar o artigo na ACM Digital Library
+          </a>
+        </p>
+
+        <h4>Resumo</h4>
+        <p>
+          Em sua palestra do Prêmio Turing, John Backus — criador do Fortran — apresenta uma
+          crítica profunda às linguagens imperativas tradicionais, que operam modificando
+          variáveis palavra por palavra na memória, espelhando o que ele chamou de “gargalo
+          de von Neumann”.
+        </p>
+        <p>
+          Como alternativa, Backus propõe um estilo funcional de programação baseado na
+          composição de funções e em uma álgebra de programas, permitindo manipular estruturas
+          de dados inteiras sem depender de alterações constantes de estado global.
+        </p>
+
+        <h4>Por que esse artigo é importante?</h4>
+        <p>
+          O artigo impulsionou o interesse acadêmico e industrial pela programação funcional.
+          Conceitos discutidos por Backus hoje aparecem no cotidiano de desenvolvedores em
+          recursos como <code>map</code>, <code>filter</code>, <code>reduce</code>, imutabilidade
+          e expressões lambda presentes em linguagens como Python, JavaScript, Java, C# e Rust.
+        </p>
+
+        <h4>Pergunta para reflexão</h4>
+        <p>
+          Por que, décadas após esse artigo, o paradigma imperativo continua dominante, mas
+          incorpora cada vez mais recursos vindos da programação funcional?
+        </p>
+      </article>
+
+      <h3>Atividade de Leitura</h3>
+      <ol class="lista-padrao">
+        <li>Qual problema central cada autor identifica nas linguagens de sua época?</li>
+        <li>Como a programação estruturada facilitou a manutenção de grandes sistemas?</li>
+        <li>O que significa o “gargalo de von Neumann” citado por John Backus?</li>
+        <li>Cite três recursos de linguagens atuais que refletem ideias desses dois artigos.</li>
+      </ol>
+
+      <button class="btn-topo" onclick="voltarAoTopo()">⬆ Voltar ao Topo</button>
+    </section>
+
+    <!-- 3. Cases de Sucesso -->
+    <section id="cases" class="secao-aba">
+      <h2>3. Case de Sucesso</h2>
+
+      <p>
+        A escolha de uma linguagem de programação impacta diretamente a segurança e a
+        estabilidade de sistemas usados por bilhões de pessoas. Um exemplo emblemático é a
+        adoção de linguagens seguras em relação à memória no desenvolvimento do sistema
+        operacional Android.
+      </p>
+
+      <div class="caixa-bloco">
+        <h3>Segurança de Memória no Android com a Adoção de Rust</h3>
+
+        <h4>O problema inicial</h4>
+        <p>
+          Historicamente, componentes de baixo nível de sistemas operacionais — como drivers,
+          pilhas de rede e bibliotecas nativas — foram escritos em C e C++. Embora ofereçam
+          alto desempenho e controle direto do hardware, essas linguagens exigem gerenciamento
+          manual de memória, o que facilita erros como estouro de buffer (<em>buffer overflow</em>)
+          e uso de memória após liberação (<em>use-after-free</em>).
+        </p>
+        <p>
+          Em 2019, cerca de 76% das vulnerabilidades de segurança descobertas no Android
+          estavam relacionadas a falhas de segurança de memória. Apenas revisões manuais de
+          código e testes tradicionais não eram suficientes para eliminar essa classe de bugs
+          em uma base de código gigantesca e em constante evolução.
+        </p>
+
+        <h4>A solução tecnológica</h4>
+        <p>
+          Em vez de tentar reescrever milhões de linhas de código legado de uma só vez, a
+          equipe de engenharia do Android passou a adotar linguagens seguras em relação à
+          memória — especialmente Rust — para o desenvolvimento de novos componentes nativos
+          a partir do Android 12 e, de forma ampliada, no Android 13.
+        </p>
+        <p>
+          O sistema de tipos e as regras de posse (<em>ownership</em>) e empréstimo
+          (<em>borrowing</em>) de Rust permitem que o compilador verifique o uso seguro da
+          memória ainda em tempo de compilação, sem a necessidade de um coletor de lixo
+          (<em>garbage collector</em>) que comprometeria o desempenho em componentes de sistema.
+        </p>
+
+        <h4>Resultados observados</h4>
+        <p>
+          Segundo relatório técnico publicado pelo Google Security Blog em dezembro de 2022,
+          a proporção de vulnerabilidades de segurança de memória no Android caiu de 76% em
+          2019 para 35% em 2022. Além disso, em cerca de 1,5 milhão de linhas de código Rust
+          adicionadas ao Android até aquele levantamento, não havia sido registrada nenhuma
+          vulnerabilidade de segurança de memória.
+        </p>
+        <p>
+          <strong>Fonte técnica:</strong>
+          <a href="https://security.googleblog.com/2022/12/memory-safe-languages-in-android-13.html" target="_blank" rel="noopener noreferrer">
+            Acessar o relatório no Google Security Blog
+          </a>
+        </p>
+
+        <h4>O que esse case ensina?</h4>
+        <ul class="lista-padrao">
+          <li>Decisões sobre linguagens de programação afetam diretamente a segurança de software em larga escala.</li>
+          <li>Regras verificadas pelo compilador reduzem classes inteiras de erros humanos antes da execução.</li>
+          <li>A migração tecnológica em sistemas reais costuma ser gradual, priorizando código novo e componentes críticos.</li>
+          <li>Não existe linguagem universal: a interoperabilidade entre linguagens novas e legadas é um desafio central.</li>
+          <li>Desempenho e segurança de memória não precisam ser objetivos mutuamente exclusivos.</li>
+        </ul>
+
+        <h4>Questão para discussão</h4>
+        <p>
+          Em projetos corporativos com grande volume de código legado, quais critérios devem
+          ser avaliados antes de decidir entre manter a linguagem atual ou introduzir uma nova
+          linguagem na equipe?
+        </p>
+      </div>
+
+      <button class="btn-topo" onclick="voltarAoTopo()">⬆ Voltar ao Topo</button>
+    </section>
+
+    <!-- 4. Vídeos Educativos -->
+    <section id="videos" class="secao-aba">
+      <h2>4. Vídeos Educativos</h2>
+
+      <p>
+        Os vídeos a seguir complementam o estudo teórico, ajudando a visualizar como o código
+        escrito em alto nível é transformado em instruções de máquina e como diferentes
+        paradigmas resolvem problemas do dia a dia.
+      </p>
+
+      <div class="caixa-bloco">
+        <h3>Vídeo 1: Compiladores, Interpretadores e Máquinas Virtuais</h3>
+        <p><strong>Tema de Busca Recomendado:</strong> Como funcionam compiladores e interpretadores</p>
+        <p>
+          <strong>Objetivo Didático:</strong>
+          Compreender as etapas de tradução de um código-fonte até a execução no processador,
+          diferenciando linguagens compiladas, interpretadas e híbridas.
+        </p>
+        <p>
+          <a href="https://www.youtube.com/results?search_query=como+funcionam+compiladores+e+interpretadores+programacao" target="_blank" rel="noopener noreferrer">
+            Explorar aulas sobre o tema no YouTube
+          </a>
+        </p>
+
+        <h4>Resumo</h4>
+        <p>
+          O conteúdo aborda o caminho percorrido pelo código desde o arquivo de texto até o
+          código de máquina, explicando conceitos como análise léxica, análise sintática,
+          geração de bytecode e compilação Just-in-Time (JIT).
+        </p>
+      </div>
+
+      <div class="caixa-bloco">
+        <h3>Vídeo 2: Paradigmas de Programação na Prática</h3>
+        <p><strong>Tema de Busca Recomendado:</strong> Paradigmas de programação: imperativo, orientado a objetos e funcional</p>
+        <p>
+          <strong>Objetivo Didático:</strong>
+          Comparar diferentes formas de modelar soluções de software, destacando vantagens,
+          limitações e cenários ideais de cada paradigma.
+        </p>
+        <p>
+          <a href="https://www.youtube.com/results?search_query=paradigmas+de+programacao+imperativo+funcional+orientado+a+objetos" target="_blank" rel="noopener noreferrer">
+            Explorar aulas sobre o tema no YouTube
+          </a>
+        </p>
+
+        <h4>Resumo</h4>
+        <p>
+          O material compara como um mesmo problema pode ser resolvido alterando o estado de
+          variáveis (imperativo), organizando responsabilidades em classes e objetos (POO) ou
+          compondo funções puras sem efeitos colaterais (funcional).
+        </p>
+
+        <h4>Questão para reflexão</h4>
+        <p>
+          Por que aprender um segundo paradigma de programação costuma melhorar a forma como
+          você escreve código até mesmo na sua linguagem principal?
+        </p>
+      </div>
+
+      <h3>Atividade após os vídeos</h3>
+      <ol class="lista-padrao">
+        <li>Explique, com suas palavras, a diferença entre uma linguagem compilada e uma interpretada.</li>
+        <li>Qual é o papel de uma máquina virtual (como a JVM) na portabilidade de programas?</li>
+        <li>Cite uma vantagem e uma desvantagem da tipagem estática em comparação à tipagem dinâmica.</li>
+        <li>Escolha um problema simples (como filtrar e somar números de uma lista) e descreva como resolvê-lo no paradigma imperativo e no funcional.</li>
+      </ol>
+
+      <button class="btn-topo" onclick="voltarAoTopo()">⬆ Voltar ao Topo</button>
+    </section>
+
+    <!-- 5. Seminários -->
+    <section id="seminarios" class="secao-aba">
+      <h2>5. Registro de Seminário</h2>
+
+      <div class="caixa-bloco">
+        <h3>Tema: Tipagem Estática vs. Tipagem Dinâmica e o Futuro das Linguagens</h3>
+
+        <h4>Contextualização</h4>
+        <p>
+          Uma das decisões mais debatidas no design de linguagens e na escolha de tecnologias
+          para projetos de software é o sistema de tipos. Linguagens com tipagem dinâmica
+          (como Python e JavaScript) oferecem agilidade inicial e menos verbosidade, enquanto
+          linguagens com tipagem estática (como Java, C#, TypeScript, Go e Rust) permitem
+          detectar incompatibilidades antes mesmo de o programa ser executado.
+        </p>
+
+        <h4>Objetivo do seminário</h4>
+        <p>
+          Comparar criticamente sistemas de tipos e mecanismos de gerenciamento de memória,
+          analisando como essas escolhas influenciam a produtividade da equipe, a taxa de
+          defeitos em produção e o custo de manutenção ao longo do ciclo de vida do software.
+        </p>
+
+        <h4>Roteiro da apresentação</h4>
+        <ol class="lista-padrao">
+          <li><strong>Introdução:</strong> o que é um sistema de tipos e por que ele existe.</li>
+          <li><strong>Classificações:</strong> diferença entre tipagem estática/dinâmica e forte/fraca.</li>
+          <li><strong>Produtividade vs. Confiabilidade:</strong> prototipagem rápida versus manutenção em grandes equipes.</li>
+          <li><strong>Convergência moderna:</strong> inferência de tipos, <em>type hints</em> e compiladores graduais.</li>
+          <li><strong>Gerenciamento de memória:</strong> alocação manual (C/C++), Garbage Collector (Java/Go) e Ownership (Rust).</li>
+          <li><strong>Estudo comparativo:</strong> análise de cenários reais (startups, bancos, sistemas embarcados e ciência de dados).</li>
+          <li><strong>Conclusão:</strong> não existe “a melhor linguagem”, mas sim trade-offs adequados a cada contexto.</li>
+        </ol>
+
+        <h4>Perguntas para debate</h4>
+        <ul class="lista-padrao">
+          <li>A tipagem estática substitui a necessidade de testes unitários? Por quê?</li>
+          <li>Em que momento um projeto em JavaScript ou Python passa a se beneficiar de tipagem?</li>
+          <li>Qual é o impacto real do <em>Garbage Collector</em> em aplicações que exigem baixa latência?</li>
+          <li>Ferramentas de geração de código por IA diminuem ou aumentam a importância de sistemas de tipos rigorosos?</li>
+        </ul>
+
+        <h4>Conclusão do seminário</h4>
+        <p>
+          Escolher uma linguagem de programação é uma decisão de engenharia, não de preferência
+          pessoal. Avaliar requisitos de desempenho, segurança, ecossistema, maturidade das
+          bibliotecas e perfil da equipe é fundamental para o sucesso de qualquer projeto.
+        </p>
+      </div>
+
+      <button class="btn-topo" onclick="voltarAoTopo()">⬆ Voltar ao Topo</button>
+    </section>
+
+    <!-- 6. Storytelling -->
+    <section id="storytelling" class="secao-aba">
+      <h2>6. Storytelling: Quando a Linguagem Certa Faz a Diferença</h2>
+
+      <div class="caixa-bloco">
+        <h3>Contexto — da ideia ao primeiro sistema em produção</h3>
+        <p>
+          Imagine uma pequena equipe de desenvolvimento criando uma plataforma para processar
+          boletins operacionais e relatórios em tempo real para empresas de logística portuária.
+          No início, o objetivo principal era validar o produto rapidamente com os primeiros
+          clientes, entregando telas funcionais e integrações em poucas semanas.
+        </p>
+
+        <h3>Conflito — o custo do crescimento</h3>
+        <p>
+          Seis meses depois, o volume de documentos processados multiplicou-se por vinte.
+          Durante os horários de pico, o servidor começou a apresentar lentidão, alto consumo
+          de memória e erros inesperados causados por campos vazios ou formatos inconsistentes
+          nos arquivos recebidos.
+        </p>
+
+        <h3>Decisão — arquitetura pragmática e linguagem adequada</h3>
+        <p>
+          Em vez de descartar todo o sistema, a equipe analisou onde estavam os verdadeiros
+          gargalos. Perceberam que 80% do tempo de processamento e dos erros concentravam-se
+          no motor de leitura, validação matemática e extração de dados dos relatórios.
+        </p>
+        <p>
+          Decidiram manter a interface e os fluxos administrativos na stack original, mas
+          reescreveram o núcleo de processamento em uma linguagem compilada e fortemente
+          tipada, aproveitando verificações em tempo de compilação e execução concorrente
+          eficiente.
+        </p>
+
+        <h3>Resultado — previsibilidade e eficiência</h3>
+        <p>
+          Com o novo módulo em produção, o tempo de processamento de cada lote caiu
+          drasticamente e o consumo de memória estabilizou-se, permitindo rodar o serviço em
+          máquinas mais simples e econômicas. Erros de tipo e validações ausentes passaram a
+          ser bloqueados antes mesmo de o código ir ao ar.
+        </p>
+
+        <h3>Aprendizado</h3>
+        <p>
+          A experiência mostrou que não há vergonha em começar com uma ferramenta voltada à
+          rapidez de entrega — desde que a equipe reconheça quando os requisitos do sistema
+          mudam. Conhecer diferentes paradigmas e linguagens permite resolver cada parte do
+          problema com a ferramenta certa, em vez de forçar uma única solução para tudo.
+        </p>
+
+        <h3>Questões para reflexão</h3>
+        <ul class="lista-padrao">
+          <li>Por que reescrever apenas o módulo crítico foi uma decisão mais segura do que refazer o sistema inteiro?</li>
+          <li>Quais sinais indicam que um problema de desempenho é causado pela linguagem e não por um algoritmo mal escrito?</li>
+          <li>Como o sistema de tipos ajudou a reduzir falhas ligadas a dados inconsistentes?</li>
+          <li>Em quais cenários uma linguagem interpretada continuaria sendo a melhor escolha?</li>
+        </ul>
+      </div>
+
+      <button class="btn-topo" onclick="voltarAoTopo()">⬆ Voltar ao Topo</button>
+    </section>
+
+  </main>
+
+  <!-- Script para alternar as Abas e Voltar ao Topo -->
+  <script>
+    function abrirAba(idSecao, elementoBotao) {
+      const secoes = document.querySelectorAll('.secao-aba');
+      secoes.forEach(secao => secao.classList.remove('ativa'));
+
+      const botoes = document.querySelectorAll('.botao-aba');
+      botoes.forEach(botao => botao.classList.remove('ativo'));
+
+      document.getElementById(idSecao).classList.add('ativa');
+      elementoBotao.classList.add('ativo');
+
+      voltarAoTopo();
+    }
+
+    function voltarAoTopo() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

@@ -17,10 +17,10 @@ export class ProjetoModel {
       },
       {
         id: 3,
-        nome: "Desenvolvimento Web",
-        equipe: "Espaço reservado para a equipe",
-        status: "reservado",
-        url: null
+        nome: "Linguagens de Programação",
+        equipe: "Thales, Nicolly Correia e Vitor Emanoel",
+        status: "publicado",
+        url: "disciplinas/disciplina-linguagens-programacao.html"
       },
       {
         id: 4,
